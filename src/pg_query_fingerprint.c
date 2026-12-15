@@ -578,8 +578,9 @@ _fingerprintRangeVar(FingerprintContext *ctx, const RangeVar *node, const void *
 	// In DML/SELECT context, the relation name only contributes to the jumble
 	// when there is no user alias (matches eref.aliasname). In utility context,
 	// the relation name is always part of the jumble.
-	if (node->relname != NULL && node->relpersistence != 't' && !(is_dml_context && !ignore_aliases && node->alias != NULL))
-		_fingerprintRelname(ctx, node->relname);
+// DEBUG: ignore table names by skipping the relname fingerprint, to compare the "shapes" of various queries.
+//	if (node->relname != NULL && node->relpersistence != 't' && !(is_dml_context && !ignore_aliases && node->alias != NULL))
+//		_fingerprintRelname(ctx, node->relname);
 
 	if (node->relpersistence != 0)
 	{
